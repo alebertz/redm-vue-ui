@@ -28,7 +28,7 @@ defineProps({
 
 .rdr-header hr {
   border: none;
-  height: 2px;
+  height: var(--rdr-border-thick);
   background: var(--rdr-texture-divider);
   background-size: 100% 100%;
   background-repeat: no-repeat;

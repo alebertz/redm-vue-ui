@@ -8,7 +8,14 @@ const defaultTheme = {
     text: '#fafafa',
     textMuted: 'rgba(250, 250, 250, 0.7)',
     background: 'rgba(33, 33, 33, 0.3)',
-    overlay: 'rgba(0, 0, 0, 0.5)'
+    overlay: 'rgba(0, 0, 0, 0.5)',
+    surface: '#262626',
+    surfaceHover: '#303030',
+    surfacePressed: '#1e1e1e',
+    surfaceRed: '#3a2323',
+    border: '#4d4d4d',
+    borderHover: '#626262',
+    danger: '#d64545',
   },
   fonts: {
     decorative: 'Chinese Rocks, sans-serif',
@@ -16,18 +23,20 @@ const defaultTheme = {
     body: 'Hapna Slab Serif, serif'
   },
   fontSizes: {
-    xs: '16px',
-    sm: '18px',
-    md: '20px',
-    lg: '24px',
-    xl: '32px'
+    xs: '11px',
+    sm: '13px',
+    md: '15px',
+    lg: '18px',
+    xl: '24px',
+    '2xl': '32px',
+    '3xl': '44px'
   },
   spacing: {
-    xs: '5px',
-    sm: '10px',
-    md: '15px',
-    lg: '25px',
-    xl: '50px'
+    xs: '4px',
+    sm: '8px',
+    md: '12px',
+    lg: '16px',
+    xl: '24px'
   },
   transitions: {
     fast: '0.15s ease-out',
@@ -94,6 +103,13 @@ export function useRdrTheme() {
     root.style.setProperty('--rdr-color-text-muted', themeConfig.value.colors.textMuted)
     root.style.setProperty('--rdr-color-background', themeConfig.value.colors.background)
     root.style.setProperty('--rdr-color-overlay', themeConfig.value.colors.overlay)
+    root.style.setProperty('--rdr-color-surface', themeConfig.value.colors.surface)
+    root.style.setProperty('--rdr-color-surface-hover', themeConfig.value.colors.surfaceHover)
+    root.style.setProperty('--rdr-color-surface-pressed', themeConfig.value.colors.surfacePressed)
+    root.style.setProperty('--rdr-color-surface-red', themeConfig.value.colors.surfaceRed)
+    root.style.setProperty('--rdr-color-border', themeConfig.value.colors.border)
+    root.style.setProperty('--rdr-color-border-hover', themeConfig.value.colors.borderHover)
+    root.style.setProperty('--rdr-color-danger', themeConfig.value.colors.danger)
     
     // Fonts
     root.style.setProperty('--rdr-font-decorative', themeConfig.value.fonts.decorative)

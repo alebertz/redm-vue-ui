@@ -2,7 +2,7 @@
   <Teleport to="body">
     <Transition name="zoom-in">
       <div v-if="modelValue" class="rdr-modal-container" @click.self="handleClose">
-        <div class="rdr-modal" :style="modalStyle">
+        <div class="rdr-modal" :class="modalClasses" :style="modalStyle">
           <button 
             v-if="closable" 
             class="rdr-modal__close"
@@ -33,6 +33,16 @@ const props = defineProps({
     type: String,
     default: '50%'
   },
+  /**
+   * Sanctioned sizing. sm/md/lg map to max-width tokens.
+   * Explicit `width`/`height` props still win when set (escape hatch for
+   * existing consumers) — leave them at their defaults to use `size`.
+   */
+  size: {
+    type: String,
+    default: 'md',
+    validator: (value) => ['sm', 'md', 'lg'].includes(value)
+  },
   closable: {
     type: Boolean,
     default: true
@@ -45,10 +55,18 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
-const modalStyle = computed(() => ({
-  width: props.width,
-  height: props.height
-}))
+const WIDTH_DEFAULT = '50%'
+const HEIGHT_DEFAULT = '50%'
+
+const modalStyle = computed(() => {
+  // Escape hatch: an explicitly passed width/height wins over `size`.
+  const style = {}
+  if (props.width !== WIDTH_DEFAULT) style.width = props.width
+  if (props.height !== HEIGHT_DEFAULT) style.height = props.height
+  return style
+})
+
+const modalClasses = computed(() => `rdr-modal--size-${props.size}`)
 
 function handleClose() {
   if (props.closeOnOverlay) {
@@ -83,25 +101,32 @@ function handleClose() {
 }
 
 .rdr-modal {
-  background: var(--rdr-texture-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  border: var(--rdr-border-hairline) solid transparent;
+  border-image: var(--rdr-texture-bg) var(--rdr-slice-bg) fill / var(--rdr-frame-bg) stretch;
   padding: var(--rdr-spacing-xl);
   position: relative;
+  max-width: calc(100vw - var(--rdr-space-8));
+  max-height: calc(100vh - var(--rdr-space-8));
+  overflow-y: auto;
 }
+
+/* Closed size vocabulary (explicit width/height props override via inline style). */
+.rdr-modal--size-sm { width: var(--rdr-modal-width-sm); }
+.rdr-modal--size-md { width: var(--rdr-modal-width-md); }
+.rdr-modal--size-lg { width: var(--rdr-modal-width-lg); }
 
 .rdr-modal__close {
   position: absolute;
   top: var(--rdr-spacing-lg);
-  right: 35px;
-  width: 40px;
-  height: 40px;
+  right: var(--rdr-space-8);
+  width: var(--rdr-space-10);
+  height: var(--rdr-space-10);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all var(--rdr-transition-fast);
   z-index: 10;
-  padding: 8px;
+  padding: var(--rdr-space-2);
 }
 
 .rdr-modal__close img {

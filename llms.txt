@@ -1,0 +1,79 @@
+# RedM Vue UI
+
+Vue 3 component library for RedM / FiveM NUI screens. Red Dead Redemption visual language:
+engraved borders, torn-paper panels, Western display type, oxblood red accent.
+
+npm: `@alebtz/redm-vue-ui`
+Docs (agent contract, read this first): ./AGENTS.md
+
+## Install
+
+```bash
+npm install @alebtz/redm-vue-ui
+```
+
+```js
+import { createApp } from 'vue'
+import RedmVueUI from '@alebtz/redm-vue-ui'
+import '@alebtz/redm-vue-ui/style.css'
+
+createApp(App).use(RedmVueUI).mount('#app')
+```
+
+## The one rule
+
+Compose with primitives. Never use inline styles, margins, or raw px for layout.
+
+## Closed vocabularies
+
+gap:          none|xs|sm|md|lg|xl|2xl  ->  0|4|8|12|16|24|40 px
+size:         sm|md|lg                 ->  28|34|42 px controls, 13|15|18 px type
+padding:      none|sm|md|lg|xl         ->  0|8|16|24|40 px
+type scale:   xs 11 | sm 13 | md 15 | lg 18 | xl 24 | 2xl 32 | 3xl 44
+
+Any other value is rejected by the prop validator and silently falls back to the default.
+There are no intermediate values.
+
+## Pick the primitive
+
+whole screen          -> RdrAppShell      (slots: header, sidebar, main, footer)
+vertical rhythm       -> RdrStack         (gap, align, inline)
+horizontal group      -> RdrRow           (gap, align, justify, wrap)
+card grid / dashboard -> RdrGrid          (columns 1-6 | auto, min, gap)
+titled content block  -> RdrSection       (title, description, heading-level, gap; slot: actions)
+any boxed container   -> RdrSurface       (padding, tone, frame, scrollable)
+labelled form control -> RdrField         (label, hint, error, required, for, size)
+any text              -> RdrText          (as, variant, tone, truncate)
+state / status        -> RdrBadge         (tone neutral|positive|warning|danger|accent, size, dot)
+vertical navigation   -> RdrMenu + RdrMenuItem (label/value/selected/disabled; icon, icon-variant, value)
+any icon or glyph     -> RdrIcon          (variant content|chrome, name, size 14|16|18|20|24, label)
+
+Legacy containers `RdrCard` and `RdrPanel` still work but are superseded by `RdrSurface`.
+Use `RdrSurface` in new code.
+
+## Critical details
+
+- Buttons are `width: auto` and sit side by side inside `RdrRow`. Use `block` for one full-width action.
+- `RdrField` does not forward `id`. Pass the same id to the control: `for="x"` + `id="x"`.
+- Error state needs both `RdrField error="..."` and `invalid` on the control.
+- `RdrSection title` is required. It renders the engraved-rule heading motif.
+- Text variants: body | label | value | caption | title | display.
+- Fonts are applied by components. Never set font-family.
+- Icons: `content` (11 curated fixed-color game sprites) is for things you own; `chrome`
+  (8 currentColor filled silhouettes) and content silhouettes are for actions/places. Never
+  mix badge discs and naked silhouettes in one list. Content icons must always sit next to a
+  text label, never alone as an affordance. In `RdrButton#icon`, `RdrIcon` auto-sizes
+  (sm 14 / md 16 / lg 18).
+- `solid` and `subtle` button labels render UPPERCASE with 0.08em tracking. Write labels as
+  short imperatives; do not add your own uppercase transform.
+- A condition is a `RdrBadge`, never plain text and never a disabled input. A name is `RdrText`.
+- Money/count/percent columns use `class="rdr-num"` on the `<th>` AND every `<td>` of the column
+  (right-aligns + tabular figures).
+- A table row carries at most ONE action; the rest go behind a `Manage` button opening an `RdrModal`.
+- `RdrButton iconOnly` requires `label` (becomes aria-label); without it the button refuses to
+  render icon-only and logs a dev error.
+- One primary idea per screen. A form plus two tables is stacked apps, not a screen.
+
+## Full API
+
+See ./AGENTS.md (component reference + six canonical recipes + anti-pattern table + output checklist).

@@ -4,18 +4,22 @@
     class="rdr-dropdown"
     :class="{
       'rdr-dropdown--open': isOpen,
-      'rdr-dropdown--disabled': disabled
+      'rdr-dropdown--disabled': disabled,
+      [`rdr-dropdown--size-${size}`]: true,
+      'rdr-dropdown--invalid': invalid
     }"
   >
     <label v-if="label" class="rdr-dropdown__label">{{ label }}</label>
 
     <div class="rdr-dropdown__wrap">
       <button
+        :id="id || undefined"
         ref="triggerRef"
         type="button"
         class="rdr-dropdown__trigger"
         :disabled="disabled"
         :aria-expanded="isOpen"
+        :aria-invalid="invalid || undefined"
         aria-haspopup="listbox"
         @click="toggle"
         @keydown="onTriggerKeydown"
@@ -84,6 +88,19 @@ const props = defineProps({
   label: {
     type: String,
     default: ''
+  },
+  id: {
+    type: String,
+    default: ''
+  },
+  size: {
+    type: String,
+    default: 'md',
+    validator: (value) => ['sm', 'md', 'lg'].includes(value)
+  },
+  invalid: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -221,7 +238,7 @@ onBeforeUnmount(() => {
 
 .rdr-dropdown__label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--rdr-space-2);
   font-family: var(--rdr-font-body);
   font-size: var(--rdr-font-size-xs);
   color: var(--rdr-color-text-muted);
@@ -242,7 +259,7 @@ onBeforeUnmount(() => {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-image: var(--rdr-border-image);
   opacity: var(--rdr-border-image-opacity);
   pointer-events: none;
@@ -260,18 +277,34 @@ onBeforeUnmount(() => {
   gap: var(--rdr-spacing-sm);
   width: 100%;
   background: var(--rdr-color-background);
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-radius: 0;
   font-family: var(--rdr-font-body);
-  font-size: var(--rdr-font-size-xs);
-  padding: var(--rdr-spacing-sm) var(--rdr-spacing-md);
-  color: var(--rdr-color-text);
+  font-size: var(--rdr-font-size-md);
   line-height: 1.2;
+  padding: 0 var(--rdr-spacing-md);
+  min-height: var(--rdr-control-height-md);
+  color: var(--rdr-color-text);
   text-align: left;
   cursor: pointer;
   transition: all var(--rdr-transition-fast);
   user-select: none;
-  min-height: 38px;
+}
+
+.rdr-dropdown--size-sm .rdr-dropdown__trigger {
+  font-size: var(--rdr-font-size-sm);
+  min-height: var(--rdr-control-height-sm);
+  padding: 0 var(--rdr-space-2);
+}
+
+.rdr-dropdown--size-lg .rdr-dropdown__trigger {
+  font-size: var(--rdr-font-size-lg);
+  min-height: var(--rdr-control-height-lg);
+  padding: 0 var(--rdr-space-4);
+}
+
+.rdr-dropdown--invalid .rdr-dropdown__trigger {
+  box-shadow: 0 0 0 var(--rdr-border-hairline) var(--rdr-color-danger);
 }
 
 .rdr-dropdown__trigger:focus {
@@ -321,16 +354,16 @@ onBeforeUnmount(() => {
 /* --- Panel: square, dark gray, plain border --- */
 .rdr-dropdown__panel {
   position: absolute;
-  top: calc(100% + 4px);
+  top: calc(100% + var(--rdr-space-1));
   left: 0;
   right: 0;
   z-index: 10;
   background: var(--rdr-color-surface);
-  border: 1px solid var(--rdr-color-border);
+  border: var(--rdr-border-hairline) solid var(--rdr-color-border);
   border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  max-height: 220px;
+  box-shadow: 0 var(--rdr-space-2) var(--rdr-space-6) rgba(0, 0, 0, 0.45);
+  max-height: calc(var(--rdr-control-height-lg) * 5);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--rdr-scrollbar-thumb) transparent;
@@ -350,7 +383,7 @@ onBeforeUnmount(() => {
   font-size: var(--rdr-font-size-xs);
   color: var(--rdr-color-text);
   line-height: 1.2;
-  border-bottom: 1px solid var(--rdr-color-border);
+  border-bottom: var(--rdr-border-hairline) solid var(--rdr-color-border);
   cursor: pointer;
   transition: background var(--rdr-transition-fast), color var(--rdr-transition-fast);
   user-select: none;
@@ -406,6 +439,6 @@ onBeforeUnmount(() => {
 .rdr-dropdown-panel-enter-from,
 .rdr-dropdown-panel-leave-to {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(calc(var(--rdr-space-1) * -1));
 }
 </style>

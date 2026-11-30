@@ -1,12 +1,14 @@
 <template>
-  <table
-    ref="tableRef"
-    class="rdr-table"
-    :class="tableClasses"
-    @click="onHeaderClick"
-  >
-    <slot />
-  </table>
+  <div class="rdr-table__scroll">
+    <table
+      ref="tableRef"
+      class="rdr-table"
+      :class="tableClasses"
+      @click="onHeaderClick"
+    >
+      <slot />
+    </table>
+  </div>
 </template>
 
 <script setup>
@@ -97,6 +99,18 @@ watch(() => props.sortable, () => nextTick(syncSortIndicators))
 </script>
 
 <style scoped>
+/* A wide table keeps its intrinsic min-content width — columns must never
+   wrap mid-cell to fake a fit. On narrow screens this WRAPPER scrolls
+   horizontally instead of pushing the page wider: every column stays
+   reachable, nothing is clipped. Containment, not a cover-up —
+   overflow:hidden would hide data; overflow-x:auto preserves access. */
+.rdr-table__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rdr-scrollbar-thumb) transparent;
+}
+
 .rdr-table {
   position: relative;
   isolation: isolate;
@@ -108,9 +122,9 @@ watch(() => props.sortable, () => nextTick(syncSortIndicators))
       a table with `border-collapse: collapse`. */
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-radius: 0;
-  padding: 6px;
+  padding: var(--rdr-space-2);
 
   background: transparent;
   color: var(--rdr-color-text);
@@ -122,7 +136,7 @@ watch(() => props.sortable, () => nextTick(syncSortIndicators))
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-image: var(--rdr-border-image);
   opacity: var(--rdr-border-image-opacity);
   pointer-events: none;
@@ -149,7 +163,16 @@ watch(() => props.sortable, () => nextTick(syncSortIndicators))
   text-align: left;
   color: var(--rdr-color-text);
   border: none;
-  border-right: 1px solid var(--rdr-color-border);
+  border-right: var(--rdr-border-hairline) solid var(--rdr-color-border);
+}
+
+/* `.rdr-num` is a global utility (0,1,0), so the cell rule above (0,2,1) would
+   beat it and every numeric column would silently stay left-aligned. Restate it
+   here at higher specificity — this is the ONLY reason it appears twice. */
+.rdr-table :deep(th.rdr-num),
+.rdr-table :deep(td.rdr-num) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .rdr-table :deep(th:last-child),
@@ -158,7 +181,7 @@ watch(() => props.sortable, () => nextTick(syncSortIndicators))
 }
 
 .rdr-table :deep(thead th) {
-  border-bottom: 1px solid var(--rdr-color-border);
+  border-bottom: var(--rdr-border-hairline) solid var(--rdr-color-border);
 }
 
 /* Header band — darker opaque surface, title face, tracked-out caps. */
@@ -167,7 +190,7 @@ watch(() => props.sortable, () => nextTick(syncSortIndicators))
   font-family: var(--rdr-font-title);
   font-size: var(--rdr-font-size-sm);
   font-weight: normal;
-  letter-spacing: 1px;
+  letter-spacing: var(--rdr-tracking-label);
   text-transform: uppercase;
   white-space: nowrap;
 }

@@ -1,11 +1,14 @@
 <template>
   <div class="rdr-input__wrap">
     <input
+      :id="id || undefined"
       :type="type"
       :value="modelValue"
       :placeholder="placeholder"
       :disabled="disabled"
+      :aria-invalid="invalid || undefined"
       class="rdr-input"
+      :class="[`rdr-input--size-${size}`, { 'rdr-input--invalid': invalid }]"
       @input="$emit('update:modelValue', $event.target.value)"
     />
   </div>
@@ -28,6 +31,19 @@ defineProps({
   disabled: {
     type: Boolean,
     default: false
+  },
+  id: {
+    type: String,
+    default: ''
+  },
+  size: {
+    type: String,
+    default: 'md',
+    validator: (value) => ['sm', 'md', 'lg'].includes(value)
+  },
+  invalid: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -47,7 +63,7 @@ defineEmits(['update:modelValue'])
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-image: var(--rdr-border-image);
   opacity: var(--rdr-border-image-opacity);
   pointer-events: none;
@@ -60,15 +76,35 @@ defineEmits(['update:modelValue'])
   z-index: 1;
   box-sizing: border-box;
   background: var(--rdr-color-background);
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-radius: 0;
   font-family: var(--rdr-font-body);
-  font-size: var(--rdr-font-size-xs);
-  padding: var(--rdr-spacing-sm) var(--rdr-spacing-md);
+  font-size: var(--rdr-font-size-md);
+  line-height: var(--rdr-line-height-md);
+  padding: 0 var(--rdr-space-3);
+  min-height: var(--rdr-control-height-md);
   width: 100%;
   display: block;
   color: var(--rdr-color-text);
   transition: all var(--rdr-transition-fast);
+}
+
+.rdr-input--size-sm {
+  font-size: var(--rdr-font-size-sm);
+  line-height: var(--rdr-line-height-sm);
+  min-height: var(--rdr-control-height-sm);
+  padding: 0 var(--rdr-space-2);
+}
+
+.rdr-input--size-lg {
+  font-size: var(--rdr-font-size-lg);
+  line-height: var(--rdr-line-height-lg);
+  min-height: var(--rdr-control-height-lg);
+  padding: 0 var(--rdr-space-4);
+}
+
+.rdr-input--invalid {
+  box-shadow: 0 0 0 var(--rdr-border-hairline) var(--rdr-color-danger);
 }
 
 .rdr-input::placeholder {

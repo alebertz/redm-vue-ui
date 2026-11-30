@@ -55,9 +55,8 @@ const sliderClasses = computed(() => ({
   top: 0;
   width: v-bind(width);
   min-height: 100%;
-  background: var(--rdr-texture-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  border: var(--rdr-border-hairline) solid transparent;
+  border-image: var(--rdr-texture-bg) var(--rdr-slice-bg) fill / var(--rdr-frame-bg) stretch;
   padding: var(--rdr-spacing-xl);
   z-index: 100;
   display: flex;
@@ -76,14 +75,14 @@ const sliderClasses = computed(() => ({
   position: absolute;
   top: var(--rdr-spacing-lg);
   right: var(--rdr-spacing-lg);
-  width: 40px;
-  height: 40px;
+  width: var(--rdr-space-10);
+  height: var(--rdr-space-10);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all var(--rdr-transition-fast);
   z-index: 10;
-  padding: 8px;
+  padding: var(--rdr-space-2);
 }
 
 .rdr-slider__close img {

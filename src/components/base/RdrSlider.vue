@@ -142,19 +142,22 @@ function decrease() {
 .rdr-slider-input__arrow {
   background: none;
   color: var(--rdr-color-text-muted);
-  width: 40px;
-  height: 40px;
+  /* Same stepper rhythm as RdrNumberInput: square box on the control scale
+     (md tier — this control has no sizes), glyph from the icon scale. */
+  width: var(--rdr-control-height-md);
+  height: var(--rdr-control-height-md);
   transition: all var(--rdr-transition-fast);
   flex-shrink: 0;
-  padding: 8px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .rdr-slider-input__arrow img {
-  width: 100%;
-  height: 100%;
+  width: var(--rdr-icon-16);
+  height: var(--rdr-icon-16);
+  object-fit: contain;
   opacity: 0.7;
   transition: all var(--rdr-transition-fast);
 }
@@ -177,12 +180,12 @@ function decrease() {
 
 .rdr-slider-input__tooltip {
   position: absolute;
-  top: -40px;
+  top: calc(var(--rdr-space-10) * -1);
   transform: translateX(-50%);
   background: transparent;
   color: var(--rdr-color-text);
-  padding: 4px 12px;
-  padding-bottom: 8px;
+  padding: var(--rdr-space-1) var(--rdr-space-3);
+  padding-bottom: var(--rdr-space-2);
   font-family: var(--rdr-font-title);
   font-size: var(--rdr-font-size-md);
   pointer-events: none;
@@ -190,7 +193,7 @@ function decrease() {
   transition: opacity var(--rdr-transition-fast), transform var(--rdr-transition-fast);
   white-space: nowrap;
   z-index: 10;
-  transform: translateX(-50%) translateY(10px);
+  transform: translateX(-50%) translateY(calc(var(--rdr-space-2) + var(--rdr-border-hairline) * 2));
 }
 
 .rdr-slider-input__tooltip.visible {
@@ -207,7 +210,7 @@ function decrease() {
     transform: translateX(-50%) translateY(0) scale(1);
   }
   50% {
-    transform: translateX(-50%) translateY(-5px) scale(1.15);
+    transform: translateX(-50%) translateY(calc((var(--rdr-space-1) + var(--rdr-border-hairline)) * -1)) scale(1.15);
   }
   100% {
     transform: translateX(-50%) translateY(0) scale(1);
@@ -218,7 +221,7 @@ function decrease() {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 8px;
+  height: var(--rdr-space-2);
   background: transparent;
   outline: none;
   border-radius: 0;
@@ -229,8 +232,8 @@ function decrease() {
 .rdr-slider-input__input::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 36px;
+  width: var(--rdr-space-5);
+  height: calc(var(--rdr-space-8) + var(--rdr-space-1));
   background-color: transparent;
   background-image: var(--rdr-texture-selector);
   background-size: contain;
@@ -240,13 +243,13 @@ function decrease() {
   border-radius: 0;
   border: none;
   transition: all var(--rdr-transition-fast);
-  margin-top: -14px;
+  margin-top: calc((var(--rdr-space-8) + var(--rdr-space-1) - var(--rdr-space-2)) / -2);
   box-shadow: none;
 }
 
 .rdr-slider-input__input::-moz-range-thumb {
-  width: 20px;
-  height: 36px;
+  width: var(--rdr-space-5);
+  height: calc(var(--rdr-space-8) + var(--rdr-space-1));
   background-color: transparent;
   background-image: var(--rdr-texture-selector);
   background-size: contain;
@@ -270,7 +273,7 @@ function decrease() {
 }
 
 .rdr-slider-input__input::-webkit-slider-runnable-track {
-  height: 8px;
+  height: var(--rdr-space-2);
   border-radius: 0;
   border: none;
   background: linear-gradient(
@@ -283,14 +286,14 @@ function decrease() {
 }
 
 .rdr-slider-input__input::-moz-range-track {
-  height: 8px;
+  height: var(--rdr-space-2);
   border-radius: 0;
   border: none;
   background: rgba(77, 77, 77, 0.35);
 }
 
 .rdr-slider-input__input::-moz-range-progress {
-  height: 8px;
+  height: var(--rdr-space-2);
   border-radius: 0;
   border: none;
   background: #8a8a8a;

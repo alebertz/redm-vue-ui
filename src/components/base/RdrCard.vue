@@ -16,20 +16,24 @@ const props = defineProps({
   scrollable: {
     type: Boolean,
     default: false
+  },
+  fill: {
+    type: Boolean,
+    default: false
   }
 })
 
 const cardClasses = computed(() => ({
   [`rdr-card--padding-${props.padding}`]: true,
-  'rdr-card--scrollable': props.scrollable
+  'rdr-card--scrollable': props.scrollable,
+  'rdr-card--fill': props.fill
 }))
 </script>
 
 <style scoped>
 .rdr-card {
-  background: var(--rdr-texture-box);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  border: var(--rdr-border-hairline) solid transparent;
+  border-image: var(--rdr-texture-box) var(--rdr-slice-box) fill / var(--rdr-frame-box) stretch;
 }
 
 .rdr-card--padding-none {
@@ -37,19 +41,23 @@ const cardClasses = computed(() => ({
 }
 
 .rdr-card--padding-sm {
-  padding: var(--rdr-spacing-sm);
+  padding: var(--rdr-space-2);
 }
 
 .rdr-card--padding-md {
-  padding: var(--rdr-spacing-lg);
+  padding: var(--rdr-space-4);
 }
 
 .rdr-card--padding-lg {
-  padding: var(--rdr-spacing-xl);
+  padding: var(--rdr-space-6);
 }
 
 .rdr-card--padding-xl {
-  padding: calc(var(--rdr-spacing-xl) * 1.5);
+  padding: var(--rdr-space-10);
+}
+
+.rdr-card--fill {
+  height: 100%;
 }
 
 .rdr-card--scrollable {

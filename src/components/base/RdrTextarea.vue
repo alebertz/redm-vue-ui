@@ -1,11 +1,14 @@
 <template>
   <div class="rdr-textarea__wrap">
     <textarea
+      :id="id || undefined"
       :value="modelValue"
       :placeholder="placeholder"
       :disabled="disabled"
       :rows="rows"
+      :aria-invalid="invalid || undefined"
       class="rdr-textarea"
+      :class="[`rdr-textarea--size-${size}`, { 'rdr-textarea--invalid': invalid }]"
       @input="$emit('update:modelValue', $event.target.value)"
     ></textarea>
   </div>
@@ -28,6 +31,19 @@ defineProps({
   rows: {
     type: Number,
     default: 5
+  },
+  id: {
+    type: String,
+    default: ''
+  },
+  size: {
+    type: String,
+    default: 'md',
+    validator: (value) => ['sm', 'md', 'lg'].includes(value)
+  },
+  invalid: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -47,7 +63,7 @@ defineEmits(['update:modelValue'])
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-image: var(--rdr-border-image);
   opacity: var(--rdr-border-image-opacity);
   pointer-events: none;
@@ -60,16 +76,33 @@ defineEmits(['update:modelValue'])
   z-index: 1;
   box-sizing: border-box;
   background: var(--rdr-color-background);
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-radius: 0;
   font-family: var(--rdr-font-body);
-  font-size: var(--rdr-font-size-xs);
-  padding: var(--rdr-spacing-sm);
+  font-size: var(--rdr-font-size-md);
+  line-height: var(--rdr-line-height-md);
+  padding: var(--rdr-space-2) var(--rdr-space-3);
   resize: none;
   width: 100%;
   display: block;
   color: var(--rdr-color-text);
   transition: all var(--rdr-transition-fast);
+}
+
+.rdr-textarea--size-sm {
+  font-size: var(--rdr-font-size-sm);
+  line-height: var(--rdr-line-height-sm);
+  padding: var(--rdr-space-1) var(--rdr-space-2);
+}
+
+.rdr-textarea--size-lg {
+  font-size: var(--rdr-font-size-lg);
+  line-height: var(--rdr-line-height-lg);
+  padding: var(--rdr-space-3) var(--rdr-space-4);
+}
+
+.rdr-textarea--invalid {
+  box-shadow: 0 0 0 var(--rdr-border-hairline) var(--rdr-color-danger);
 }
 
 .rdr-textarea::placeholder {

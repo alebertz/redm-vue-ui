@@ -1,5 +1,5 @@
 <template>
-  <div class="rdr-number-input">
+  <div class="rdr-number-input" :class="[`rdr-number-input--size-${size}`, { 'rdr-number-input--invalid': invalid }]">
     <button 
       class="rdr-number-input__button"
       @mousedown="startDecrement"
@@ -14,8 +14,10 @@
     
     <div class="rdr-number-input__wrap">
       <input
+        :id="id || undefined"
         type="text"
         :value="displayValue"
+        :aria-invalid="invalid || undefined"
         @input="handleInput"
         @blur="handleBlur"
         class="rdr-number-input__field"
@@ -57,9 +59,22 @@ const props = defineProps({
     type: Number,
     default: 1
   },
+  id: {
+    type: String,
+    default: ''
+  },
   placeholder: {
     type: String,
     default: ''
+  },
+  size: {
+    type: String,
+    default: 'md',
+    validator: (value) => ['sm', 'md', 'lg'].includes(value)
+  },
+  invalid: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -177,7 +192,7 @@ function stopChange() {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-image: var(--rdr-border-image);
   opacity: var(--rdr-border-image-opacity);
   pointer-events: none;
@@ -192,14 +207,32 @@ function stopChange() {
   display: block;
   width: 100%;
   background: var(--rdr-color-background);
-  border: 1px solid transparent;
+  border: var(--rdr-border-hairline) solid transparent;
   border-radius: 0;
   font-family: var(--rdr-font-body);
   font-size: var(--rdr-font-size-md);
-  padding: var(--rdr-spacing-sm) var(--rdr-spacing-md);
+  line-height: var(--rdr-line-height-md);
+  padding: 0 var(--rdr-space-3);
+  min-height: var(--rdr-control-height-md);
   color: var(--rdr-color-text);
   text-align: center;
   transition: all var(--rdr-transition-fast);
+}
+
+.rdr-number-input--size-sm .rdr-number-input__field {
+  font-size: var(--rdr-font-size-sm);
+  min-height: var(--rdr-control-height-sm);
+  padding: 0 var(--rdr-space-2);
+}
+
+.rdr-number-input--size-lg .rdr-number-input__field {
+  font-size: var(--rdr-font-size-lg);
+  min-height: var(--rdr-control-height-lg);
+  padding: 0 var(--rdr-space-4);
+}
+
+.rdr-number-input--invalid .rdr-number-input__field {
+  box-shadow: 0 0 0 var(--rdr-border-hairline) var(--rdr-color-danger);
 }
 
 .rdr-number-input__field::placeholder {
@@ -213,20 +246,47 @@ function stopChange() {
 
 .rdr-number-input__button {
   background: none;
-  width: 40px;
+  /* Square stepper locked to the control scale: the box matches the field
+     height tier so the two read as one control, and the glyph renders from
+     the icon scale (14/16/18) so it relates to the field's own type instead
+     of towering over its 1px frame. */
+  width: var(--rdr-control-height-md);
+  height: var(--rdr-control-height-md);
+  padding: 0;
   transition: all var(--rdr-transition-fast);
   display: flex;
   align-items: center;
   justify-content: center;
   user-select: none;
-  padding: 8px;
+  flex-shrink: 0;
+}
+
+.rdr-number-input--size-sm .rdr-number-input__button {
+  width: var(--rdr-control-height-sm);
+  height: var(--rdr-control-height-sm);
+}
+
+.rdr-number-input--size-lg .rdr-number-input__button {
+  width: var(--rdr-control-height-lg);
+  height: var(--rdr-control-height-lg);
 }
 
 .rdr-number-input__button img {
-  width: 100%;
-  height: 100%;
+  width: var(--rdr-icon-16);
+  height: var(--rdr-icon-16);
+  object-fit: contain;
   opacity: 0.7;
   transition: all var(--rdr-transition-fast);
+}
+
+.rdr-number-input--size-sm .rdr-number-input__button img {
+  width: var(--rdr-icon-14);
+  height: var(--rdr-icon-14);
+}
+
+.rdr-number-input--size-lg .rdr-number-input__button img {
+  width: var(--rdr-icon-18);
+  height: var(--rdr-icon-18);
 }
 
 .rdr-number-input__button:hover:not(:disabled) img {

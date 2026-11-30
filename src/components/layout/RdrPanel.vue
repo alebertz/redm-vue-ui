@@ -21,31 +21,36 @@ const props = defineProps({
     type: String,
     default: 'default',
     validator: (value) => ['default', 'red'].includes(value)
+  },
+  fill: {
+    type: Boolean,
+    default: false
   }
 })
 
 const panelClasses = computed(() => ({
   [`rdr-panel--padding-${props.padding}`]: true,
   'rdr-panel--scrollable': props.scrollable,
-  [`rdr-panel--${props.variant}`]: true
+  [`rdr-panel--${props.variant}`]: true,
+  'rdr-panel--fill': props.fill
 }))
 </script>
 
 <style scoped>
 .rdr-panel {
-  background: var(--rdr-texture-bg);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  border: var(--rdr-border-hairline) solid transparent;
+  border-image: var(--rdr-texture-bg) var(--rdr-slice-bg) fill / var(--rdr-frame-bg) stretch;
   width: 100%;
-  height: 100%;
   display: flex;
   flex-direction: column;
 }
 
+.rdr-panel--fill {
+  height: 100%;
+}
+
 .rdr-panel--red {
-  background: var(--rdr-texture-bg-red);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  border-image-source: var(--rdr-texture-bg-red);
 }
 
 .rdr-panel--padding-none {
@@ -53,19 +58,19 @@ const panelClasses = computed(() => ({
 }
 
 .rdr-panel--padding-sm {
-  padding: var(--rdr-spacing-sm);
+  padding: var(--rdr-space-2);
 }
 
 .rdr-panel--padding-md {
-  padding: var(--rdr-spacing-lg);
+  padding: var(--rdr-space-4);
 }
 
 .rdr-panel--padding-lg {
-  padding: var(--rdr-spacing-xl);
+  padding: var(--rdr-space-6);
 }
 
 .rdr-panel--padding-xl {
-  padding: var(--rdr-spacing-xl);
+  padding: var(--rdr-space-10);
 }
 
 .rdr-panel--scrollable {

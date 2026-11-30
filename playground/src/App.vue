@@ -15,6 +15,40 @@ const checkboxValue = ref(false)
 const checkbox2Value = ref(true)
 const checkbox3Value = ref(false)
 
+// Layout System demos
+const storeMenu = [
+  { name: 'Provisions', icon: 'camp', count: '68' },
+  { name: 'Weapons', icon: 'player_deadeye', count: '12' },
+  { name: 'Horse Tack', icon: 'horse', count: '9' },
+  { name: 'Tonics', icon: 'player_health', count: '24' },
+]
+const activeMenu = ref('Provisions')
+
+const contentIcons = [
+  'cash', 'weapons', 'ammo', 'animal', 'herbs', 'upgrades',
+  'camp', 'horse', 'player_health', 'player_stamina', 'player_deadeye',
+]
+const chromeIcons = [
+  'search', 'settings', 'plus', 'minus',
+  'chevron-down', 'filter', 'lock', 'map-pin',
+]
+const toolMenu = ref('Find goods')
+const stockItems = [
+  { name: 'Canned Beans', detail: '68 in stock · $0.60' },
+  { name: 'Kentucky Bourbon', detail: '24 in stock · $1.80' },
+  { name: 'Horse Reviver', detail: '15 in stock · $5.00' },
+]
+const settingsCamp = ref('')
+const settingsAlias = ref('Deadwood')
+const settingsRole = ref('')
+const settingsOrders = ref('')
+const settingsNotices = ref(true)
+const bounties = [
+  { name: 'Black Belle', status: 'Dead or Alive', reward: '$350' },
+  { name: 'The Shepherd', status: 'Alive', reward: '$80' },
+  { name: 'Copperhead', status: 'Dead or Alive', reward: '$120' },
+]
+
 const dropdownBasic = ref('')
 const dropdownObject = ref('')
 const dropdownPlaceholder = ref('')
@@ -84,14 +118,299 @@ function onTableSort({ key, dir }) {
     </div>
 
     <div class="playground__grid">
+      <div class="section section--wide">
+        <RdrStack gap="2xl">
+          <RdrStack gap="xs">
+            <RdrHeader :level="1">Layout System</RdrHeader>
+            <RdrText tone="muted">Composed screens, not prop zoos — every screen below is built only from primitives.</RdrText>
+          </RdrStack>
+
+          <RdrSection
+            title="General store"
+            description="A full RedM script screen: header, sidebar menu, stock grid and actions."
+            gap="lg"
+          >
+            <RdrAppShell sidebar-width="narrow">
+              <template #header>
+                <RdrRow justify="between" align="center">
+                  <RdrText as="h3" variant="title">Valentine General Store</RdrText>
+                  <RdrRow gap="sm">
+                    <RdrButton variant="subtle" size="sm">Ledger</RdrButton>
+                    <RdrButton variant="subtle" size="sm">Close</RdrButton>
+                  </RdrRow>
+                </RdrRow>
+              </template>
+              <template #sidebar>
+                <RdrMenu label="Store departments">
+                  <RdrMenuItem
+                    v-for="item in storeMenu"
+                    :key="item.name"
+                    :label="item.name"
+                    :icon="item.icon"
+                    :value="item.count"
+                    :selected="activeMenu === item.name"
+                    @select="activeMenu = item.name"
+                  />
+                </RdrMenu>
+              </template>
+              <template #main>
+                <RdrSection
+                  title="Stock"
+                  :heading-level="3"
+                  :description="`${activeMenu} on the shelves.`"
+                  gap="md"
+                >
+                  <template #actions>
+                    <RdrButton variant="subtle" size="sm">Restock</RdrButton>
+                  </template>
+                  <RdrGrid :columns="3" gap="md">
+                    <RdrSurface
+                      v-for="item in stockItems"
+                      :key="item.name"
+                      padding="md"
+                      tone="sunken"
+                      frame="hairline"
+                    >
+                      <RdrStack gap="xs">
+                        <RdrText variant="label" tone="muted">{{ item.name }}</RdrText>
+                        <RdrText variant="value">{{ item.detail }}</RdrText>
+                      </RdrStack>
+                    </RdrSurface>
+                  </RdrGrid>
+                  <RdrRow gap="sm">
+                    <RdrButton variant="solid" size="sm">Buy supplies</RdrButton>
+                    <RdrButton variant="subtle" size="sm">Haggle</RdrButton>
+                  </RdrRow>
+                </RdrSection>
+              </template>
+              <template #footer>
+                <RdrText variant="caption" tone="muted">Open 8am – 10pm · Prices in dollars</RdrText>
+              </template>
+            </RdrAppShell>
+          </RdrSection>
+
+          <RdrSection
+            title="Camp settings"
+            description="Labels, hints and errors, all owned by RdrField."
+          >
+            <RdrSurface padding="lg">
+              <RdrStack gap="lg">
+                <RdrGrid :columns="2" gap="lg">
+                  <RdrField label="Camp name" for="set-camp" hint="Shown on the fast-travel map.">
+                    <RdrInput id="set-camp" v-model="settingsCamp" placeholder="Horseshoe Overlook" />
+                  </RdrField>
+                  <RdrField label="Camp role" for="set-role" hint="Pick the trade you run out of camp.">
+                    <RdrDropdown id="set-role" v-model="settingsRole" :options="classOptions" placeholder="Select a role..." />
+                  </RdrField>
+                </RdrGrid>
+                <RdrField label="Camp alias" for="set-alias" error="That alias is already claimed by another posse.">
+                  <RdrInput id="set-alias" v-model="settingsAlias" :invalid="true" placeholder="Dead Man's Rest" />
+                </RdrField>
+                <RdrField label="Standing orders" for="set-orders" hint="Read aloud at the campfire each night.">
+                  <RdrTextarea id="set-orders" v-model="settingsOrders" :rows="3" placeholder="No scheming after midnight..." />
+                </RdrField>
+                <RdrField label="Supply requests">
+                  <RdrCheckbox v-model="settingsNotices">Send a rider when ammunition runs low</RdrCheckbox>
+                </RdrField>
+                <RdrRow gap="sm">
+                  <RdrButton variant="subtle">Save settings</RdrButton>
+                  <RdrButton variant="subtle" size="sm">Reset</RdrButton>
+                </RdrRow>
+              </RdrStack>
+            </RdrSurface>
+          </RdrSection>
+
+          <RdrSection
+            title="Bounty board"
+            description="Toolbar, then table. No wrapper divs, no inline styles."
+          >
+            <RdrRow justify="between" align="center">
+              <RdrRow gap="sm">
+                <RdrButton variant="subtle" size="sm" :active="true">All</RdrButton>
+                <RdrButton variant="subtle" size="sm">Dead</RdrButton>
+                <RdrButton variant="subtle" size="sm">Alive</RdrButton>
+              </RdrRow>
+              <RdrButton variant="subtle" size="sm">Post bounty</RdrButton>
+            </RdrRow>
+            <RdrSurface padding="none" frame="engraved">
+              <RdrTable>
+                <thead>
+                  <tr>
+                    <th>Fugitive</th>
+                    <th>Wanted</th>
+                    <th>Bounty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="b in bounties" :key="b.name">
+                    <td>{{ b.name }}</td>
+                    <td>{{ b.status }}</td>
+                    <td>{{ b.reward }}</td>
+                  </tr>
+                </tbody>
+              </RdrTable>
+            </RdrSurface>
+          </RdrSection>
+
+          <RdrSection
+            title="Icons"
+            description="One entry point, two sets: fixed-color game art for content, engraved vectors for chrome. Badges and silhouettes never share a list."
+          >
+            <RdrText variant="label" tone="muted">Content · game art · fixed color</RdrText>
+            <RdrGrid :columns="5" gap="md">
+              <RdrSurface
+                v-for="name in contentIcons"
+                :key="name"
+                padding="md"
+                tone="sunken"
+                frame="hairline"
+              >
+                <RdrStack gap="xs" align="center">
+                  <RdrIcon :name="name" :size="24" />
+                  <RdrText variant="caption" tone="muted">{{ name.replace('_', ' ') }}</RdrText>
+                </RdrStack>
+              </RdrSurface>
+            </RdrGrid>
+            <RdrText variant="label" tone="muted">Chrome · vectors · currentColor</RdrText>
+            <RdrGrid :columns="4" gap="md">
+              <RdrSurface
+                v-for="name in chromeIcons"
+                :key="name"
+                padding="md"
+                tone="sunken"
+                frame="hairline"
+              >
+                <RdrStack gap="xs" align="center">
+                  <RdrRow gap="md" align="center">
+                    <RdrIcon variant="chrome" :name="name" :size="16" />
+                    <RdrIcon variant="chrome" :name="name" :size="18" />
+                    <RdrIcon variant="chrome" :name="name" :size="24" />
+                  </RdrRow>
+                  <RdrText variant="caption" tone="muted">{{ name }}</RdrText>
+                </RdrStack>
+              </RdrSurface>
+            </RdrGrid>
+            <RdrText variant="label" tone="muted">Inside buttons · tier wins (sm 14 · md 16 · lg 18)</RdrText>
+            <RdrRow gap="sm">
+              <RdrButton variant="solid" size="sm">
+                <template #icon><RdrIcon variant="chrome" name="search" /></template>
+                Find goods
+              </RdrButton>
+              <RdrButton variant="subtle" size="sm">
+                <template #icon><RdrIcon variant="chrome" name="settings" /></template>
+                Store options
+              </RdrButton>
+              <RdrButton variant="subtle" size="md">
+                <template #icon><RdrIcon name="cash" /></template>
+                Ledger
+              </RdrButton>
+              <RdrButton variant="solid" size="lg">
+                <template #icon><RdrIcon variant="chrome" name="plus" /></template>
+                Buy supplies
+              </RdrButton>
+            </RdrRow>
+            <RdrText variant="label" tone="muted">Inside menus · chrome affordances, one family</RdrText>
+            <RdrMenu label="Counter tools">
+              <RdrMenuItem
+                label="Find goods"
+                icon="search"
+                icon-variant="chrome"
+                value="F3"
+                :selected="toolMenu === 'Find goods'"
+                @select="toolMenu = 'Find goods'"
+              />
+              <RdrMenuItem
+                label="Store options"
+                icon="settings"
+                icon-variant="chrome"
+                :selected="toolMenu === 'Store options'"
+                @select="toolMenu = 'Store options'"
+              />
+              <RdrMenuItem
+                label="Close early"
+                icon="lock"
+                icon-variant="chrome"
+                disabled
+              />
+            </RdrMenu>
+          </RdrSection>
+
+          <RdrSection
+            title="Badges"
+            description="One treatment for states. Label carries meaning; dot is decorative. Badges are read, never pressed."
+          >
+            <RdrText variant="label" tone="muted">Tones · sm table voice</RdrText>
+            <RdrRow gap="sm">
+              <RdrBadge tone="neutral">Awaiting answer</RdrBadge>
+              <RdrBadge tone="positive" dot>Accepted</RdrBadge>
+              <RdrBadge tone="warning" dot>Listed</RdrBadge>
+              <RdrBadge tone="danger" dot>Refused</RdrBadge>
+              <RdrBadge tone="accent">Not for sale</RdrBadge>
+            </RdrRow>
+            <RdrText variant="label" tone="muted">Sizes · sm 20 / md 24 / lg 28</RdrText>
+            <RdrRow gap="sm">
+              <RdrBadge tone="positive" size="sm">Accepted</RdrBadge>
+              <RdrBadge tone="positive" size="md">Accepted</RdrBadge>
+              <RdrBadge tone="accent" size="lg">Not for sale</RdrBadge>
+            </RdrRow>
+            <RdrText variant="label" tone="muted">Inside tables · no buttons, no bare text states</RdrText>
+            <RdrTable>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Standing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Abigail Roberts</td>
+                  <td>$36.40</td>
+                  <td><RdrBadge tone="neutral">Awaiting answer</RdrBadge></td>
+                </tr>
+                <tr>
+                  <td>Gus McCrae</td>
+                  <td>$52.75</td>
+                  <td><RdrBadge tone="positive" dot>Accepted</RdrBadge></td>
+                </tr>
+                <tr>
+                  <td>Dutch van der Linde</td>
+                  <td>$0.00</td>
+                  <td><RdrBadge tone="danger" dot>Refused</RdrBadge></td>
+                </tr>
+              </tbody>
+            </RdrTable>
+            <RdrText variant="label" tone="muted">Icon-only row actions · square, labelled, no text buttons</RdrText>
+            <RdrRow gap="sm">
+              <RdrButton variant="subtle" size="sm" icon-only label="Promote hand">
+                <template #icon><RdrIcon variant="chrome" name="chevron-down" /></template>
+              </RdrButton>
+              <RdrButton variant="subtle" size="sm" icon-only label="Demote hand">
+                <template #icon><RdrIcon variant="chrome" name="minus" /></template>
+              </RdrButton>
+              <RdrButton variant="solid" size="sm" icon-only label="Fire hand">
+                <template #icon><RdrIcon variant="chrome" name="plus" /></template>
+              </RdrButton>
+            </RdrRow>
+          </RdrSection>
+        </RdrStack>
+      </div>
+
       <div class="section">
         <RdrHeader :level="2">Buttons</RdrHeader>
-        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 8px;">
-          <RdrButton>Default Button</RdrButton>
-          <RdrButton variant="subtle" size="sm">Subtle Small</RdrButton>
-          <RdrButton variant="subtle" size="md">Subtle Medium</RdrButton>
-          <RdrButton variant="subtle" size="lg">Subtle Large</RdrButton>
-        </div>
+        <RdrStack gap="sm" style="margin-top: 20px;">
+          <RdrButton block>Default Button</RdrButton>
+          <RdrRow gap="sm">
+            <RdrButton variant="solid" size="sm">Solid side</RdrButton>
+            <RdrButton variant="subtle" size="sm">Subtle side</RdrButton>
+          </RdrRow>
+          <RdrButton variant="solid" size="sm" block>Solid Small</RdrButton>
+          <RdrButton variant="solid" size="md" block>Solid Medium</RdrButton>
+          <RdrButton variant="solid" size="lg" block>Solid Large</RdrButton>
+          <RdrButton variant="subtle" size="sm" block>Subtle Small</RdrButton>
+          <RdrButton variant="subtle" size="md" block>Subtle Medium</RdrButton>
+          <RdrButton variant="subtle" size="lg" block>Subtle Large</RdrButton>
+        </RdrStack>
       </div>
 
       <div class="section">
@@ -318,7 +637,7 @@ function onTableSort({ key, dir }) {
 
       <div class="section">
         <RdrHeader :level="2">Cards</RdrHeader>
-        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+        <RdrStack gap="md" style="margin-top: 20px;">
           <RdrCard padding="md">
             <h3>Card with Medium Padding</h3>
             <p style="margin-top: 10px;">This is a card component with textured background.</p>
@@ -327,7 +646,7 @@ function onTableSort({ key, dir }) {
             <h3>Card with Large Padding</h3>
             <p style="margin-top: 10px;">Cards can have different padding sizes.</p>
           </RdrCard>
-        </div>
+        </RdrStack>
       </div>
 
       <div class="section">
@@ -342,7 +661,7 @@ function onTableSort({ key, dir }) {
       <div class="section">
         <RdrHeader :level="2">Panel</RdrHeader>
         <div style="margin-top: 20px; height: 300px;">
-          <RdrPanel padding="lg">
+          <RdrPanel padding="lg" fill>
             <RdrHeader :level="3">Panel Content</RdrHeader>
             <p style="margin-top: 15px;">
               This is a panel with background texture. Panels are great for larger content areas.
@@ -358,13 +677,17 @@ function onTableSort({ key, dir }) {
           <RdrButton @click="modalOpen = true">Open Modal</RdrButton>
           
           <RdrModal v-model="modalOpen" width="60%" height="60%">
-            <RdrHeader :level="2">Modal Title</RdrHeader>
-            <p style="margin-top: 20px;">
-              This is a modal dialog with zoom animation and textured background.
-            </p>
-            <RdrButton @click="modalOpen = false" style="margin-top: 30px;">
-              Close Modal
-            </RdrButton>
+            <RdrStack gap="md">
+              <RdrHeader :level="2">Modal Title</RdrHeader>
+              <p>
+                This is a modal dialog with zoom animation and textured background.
+              </p>
+              <RdrRow>
+                <RdrButton @click="modalOpen = false">
+                  Close Modal
+                </RdrButton>
+              </RdrRow>
+            </RdrStack>
           </RdrModal>
         </div>
       </div>
@@ -458,6 +781,10 @@ body {
   border-radius: 5px;
   min-width: 0;
   overflow: hidden;
+}
+
+.section--wide {
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 480px) {

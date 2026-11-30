@@ -1,9 +1,10 @@
 <template>
-  <label class="rdr-checkbox">
+  <label class="rdr-checkbox" :class="[`rdr-checkbox--size-${size}`, { 'rdr-checkbox--invalid': invalid }]">
     <input
       type="checkbox"
       :checked="modelValue"
       :disabled="disabled"
+      :aria-invalid="invalid || undefined"
       class="rdr-checkbox__input"
       @change="$emit('update:modelValue', $event.target.checked)"
     />
@@ -30,6 +31,15 @@ defineProps({
   disabled: {
     type: Boolean,
     default: false
+  },
+  size: {
+    type: String,
+    default: 'md',
+    validator: (value) => ['sm', 'md', 'lg'].includes(value)
+  },
+  invalid: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -54,9 +64,9 @@ defineEmits(['update:modelValue'])
 
 .rdr-checkbox__box {
   position: relative;
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--rdr-color-text);
+  width: var(--rdr-space-6);
+  height: var(--rdr-space-6);
+  border: var(--rdr-border-thick) solid var(--rdr-color-text);
   background: transparent;
   transition: all var(--rdr-transition-fast);
   display: flex;
@@ -65,16 +75,42 @@ defineEmits(['update:modelValue'])
   flex-shrink: 0;
 }
 
+.rdr-checkbox--size-sm .rdr-checkbox__box {
+  width: var(--rdr-space-4);
+  height: var(--rdr-space-4);
+}
+
+.rdr-checkbox--size-lg .rdr-checkbox__box {
+  width: var(--rdr-space-8);
+  height: var(--rdr-space-8);
+}
+
+.rdr-checkbox--invalid .rdr-checkbox__box {
+  border-color: var(--rdr-color-danger);
+  box-shadow: 0 0 0 var(--rdr-border-hairline) var(--rdr-color-danger);
+}
+
 .rdr-checkbox__tick {
-  width: 18px;
-  height: 18px;
+  width: 75%;
+  height: 75%;
   object-fit: contain;
 }
 
 .rdr-checkbox__label {
   color: var(--rdr-color-text);
   font-family: var(--rdr-font-body);
-  font-size: var(--rdr-font-size-xs);
+  font-size: var(--rdr-font-size-md);
+  line-height: var(--rdr-line-height-md);
+}
+
+.rdr-checkbox--size-sm .rdr-checkbox__label {
+  font-size: var(--rdr-font-size-sm);
+  line-height: var(--rdr-line-height-sm);
+}
+
+.rdr-checkbox--size-lg .rdr-checkbox__label {
+  font-size: var(--rdr-font-size-lg);
+  line-height: var(--rdr-line-height-lg);
 }
 
 .rdr-checkbox:hover .rdr-checkbox__box {

@@ -1,20 +1,20 @@
 @font-face {
   font-family: 'RDR Lino Regular';
-  src: url("../assets/fonts/RDR_Lino_Regular.ttf") format("truetype");
+  src: url("../assets/fonts/RDR_Lino_Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Hapna Slab Serif';
-  src: url("../assets/fonts/Hapna_Slab_Serif.ttf") format("truetype");
+  src: url("../assets/fonts/Hapna_Slab_Serif.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Chinese Rocks';
-  src: url("../assets/fonts/chinese_rocks.otf") format("opentype");
+  src: url("../assets/fonts/chinese_rocks.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
 }
@@ -53,7 +53,7 @@ h2 {
 p {
   font-family: var(--rdr-font-body);
   font-size: var(--rdr-font-size-sm);
-  line-height: 25px;
+  line-height: var(--rdr-line-height-md);
 }
 
 button {
@@ -81,9 +81,9 @@ textarea:focus {
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 22px solid rgba(0, 0, 0, 0);
+  border: calc(var(--rdr-scrollbar-width) / 2 - var(--rdr-space-1) + var(--rdr-border-hairline)) solid rgba(0, 0, 0, 0);
   background: var(--rdr-scrollbar-thumb); 
-  border-radius: 9999px;
+  border-radius: calc(var(--rdr-scrollbar-width) * 100);
   background-clip: padding-box;
 }
 
@@ -92,13 +92,21 @@ textarea:focus {
   overflow-y: scroll;
 }
 
+/* Numeric table cells and headers. Right-aligns and switches to tabular
+   figures so magnitudes line up digit-for-digit down a column. Use on the
+   <th> AND every <td> in the column, or the header drifts off the data. */
+.rdr-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .header-group {
   width: fit-content;
 }
 
 .header-group hr {
   border: none;
-  height: 2px;
+  height: var(--rdr-border-thick);
   background: var(--rdr-texture-divider);
   background-size: 100% 100%;
   background-repeat: no-repeat;

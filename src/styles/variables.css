@@ -1,5 +1,29 @@
+/* ==========================================================================
+   RDR-VUE-UI · Token layer v2
+   --------------------------------------------------------------------------
+   SCALE RULES (read before writing component CSS):
+   1. Spacing is a 4px-base monotonic scale: --rdr-space-1 … --rdr-space-16.
+      Gaps, padding and offsets MUST reference these tokens — never raw px.
+   2. Type is a closed 7-step scale (xs 11 → 3xl 44) with per-step
+      line-heights and one tracking token for labels / small-caps.
+      The three faces keep their roles: decorative = display, title = Lino
+      headings, body = Hapna Slab for everything else.
+   3. Controls come in three heights (sm 28 / md 34 / lg 42). Control
+      sizing MUST map onto these tokens — never hand-picked heights.
+   4. The ONLY component-internal exceptions to "no raw px" are hairline
+      (1px) borders and the 2px engraved exception — both tokenised below.
+   5. Legacy --rdr-spacing-* / --rdr-font-size-* names are the public theming
+      API on npm: they still work, but are now aliases onto the new scale
+      with corrected, monotonic values.
+   4. Framed textures (bg, box) are nine-sliced with border-image, never
+      stretched with background-size. Slice/frame tokens below are measured
+      from the PNG alpha ramps (torn/grunge edge ends where alpha plateaus),
+      in image px, top-right-bottom-left order. Frame width matches slice
+      1:1 so elements at native art size render pixel-identical.
+      The divider rule is NOT a frame — it stays a stretched background.
+   ========================================================================== */
 :root {
-  /* Colors */
+  /* ---- Brand / surfaces / overlays (unchanged) ---- */
   --rdr-color-primary: #B62A2A;
   --rdr-color-primary-dark: #B21214;
   --rdr-color-text: #fafafa;
@@ -13,39 +37,126 @@
   --rdr-color-surface-red: #3a2323;
   --rdr-color-border: #4d4d4d;
   --rdr-color-border-hover: #626262;
-  
-  /* Fonts */
-  --rdr-font-decorative: 'Chinese Rocks', sans-serif;
-  --rdr-font-title: 'RDR Lino Regular', serif;
-  --rdr-font-body: 'Hapna Slab Serif', serif;
-  
-  /* Font Sizes */
-  --rdr-font-size-xs: 16px;
-  --rdr-font-size-sm: 18px;
-  --rdr-font-size-md: 20px;
-  --rdr-font-size-lg: 24px;
-  --rdr-font-size-xl: 32px;
-  
-  /* Spacing */
-  --rdr-spacing-xs: 5px;
-  --rdr-spacing-sm: 10px;
-  --rdr-spacing-md: 15px;
-  --rdr-spacing-lg: 25px;
-  --rdr-spacing-xl: 50px;
-  
-  /* Borders */
-  --rdr-border-width: 2px;
-  --rdr-border-radius: 5px;
-  
-  /* Transitions */
+  --rdr-color-danger: #d64545;
+
+  /* ---- State hues (badges + dots) ----
+     No solid light fills anywhere: the single solid badge left is the
+     attention-demanding accent in brand red. Positive is an outlined
+     parchment tag; warning is gilt — gold leaf, not traffic-cone amber;
+     danger stays the bright error red but ONLY as a dark tint + text
+     (never a solid fill), so it cannot be mistaken for accent or an
+     error ring. */
+  --rdr-color-parchment: #d6d2c7;
+  --rdr-color-gilt: #c9a227;
+  --rdr-color-gilt-dim: rgba(201, 162, 39, 0.12);
+  --rdr-color-danger-dim: rgba(214, 69, 69, 0.14);
+
+  /* ---- Badge scale (closed: sm / md / lg) ----
+     Badges live inside dense tables: the largest badge (28px) stays at or
+     below the smallest control (28px) so a badge can never be mistaken for
+     a button. Type steps down with the box. */
+  --rdr-badge-height-sm: 20px;
+  --rdr-badge-height-md: 24px;
+  --rdr-badge-height-lg: 28px;
+  /* Badge engraved frame: 4px reads as one crisp rule at 20px tall, where
+     the 6–10px control frames would swallow the box. Same crafting_outline
+     art and fill grammar as every other engraved frame in the kit. */
+  --rdr-frame-badge: 4px;
+  /* ---- Solid primary ramp (deep aged oxblood) ----
+     Primary red is tonal DEPTH, danger red is BRIGHTNESS: solid rest sits
+     near L12% while --rdr-color-danger burns at L55% — a dark red fill can
+     never read as a bright red error ring. Hover climbs the ramp toward
+     oxblood; pressed sinks below rest. */
+  --rdr-color-solid: #2b1e1e;
+  --rdr-color-solid-hover: #572525;
+  --rdr-color-solid-pressed: #1f1414;
+
+  /* ---- Faces (roles unchanged) ---- */
+  --rdr-font-decorative: 'Chinese Rocks', sans-serif;   /* display / hero */
+  --rdr-font-title: 'RDR Lino Regular', serif;           /* headings */
+  --rdr-font-body: 'Hapna Slab Serif', serif;            /* body, labels, values */
+
+  /* ---- Spacing scale · 4px base, strictly monotonic ---- */
+  --rdr-space-1: 4px;
+  --rdr-space-2: 8px;
+  --rdr-space-3: 12px;
+  --rdr-space-4: 16px;
+  --rdr-space-5: 20px;
+  --rdr-space-6: 24px;
+  --rdr-space-8: 32px;
+  --rdr-space-10: 40px;
+  --rdr-space-12: 48px;
+  --rdr-space-16: 64px;
+
+  /* Legacy spacing aliases (public API — now monotonic: 4/8/12/16/24) */
+  --rdr-spacing-xs: var(--rdr-space-1);
+  --rdr-spacing-sm: var(--rdr-space-2);
+  --rdr-spacing-md: var(--rdr-space-3);
+  --rdr-spacing-lg: var(--rdr-space-4);
+  --rdr-spacing-xl: var(--rdr-space-6);
+
+  /* ---- Type scale · corrected hierarchy ---- */
+  --rdr-font-size-xs: 11px;
+  --rdr-font-size-sm: 13px;
+  --rdr-font-size-md: 15px;
+  --rdr-font-size-lg: 18px;
+  --rdr-font-size-xl: 24px;
+  --rdr-font-size-2xl: 32px;
+  --rdr-font-size-3xl: 44px;
+
+  /* Per-step line-heights */
+  --rdr-line-height-xs: 1.45;
+  --rdr-line-height-sm: 1.45;
+  --rdr-line-height-md: 1.5;
+  --rdr-line-height-lg: 1.4;
+  --rdr-line-height-xl: 1.25;
+  --rdr-line-height-2xl: 1.2;
+  --rdr-line-height-3xl: 1.1;
+
+  /* Tracking for labels / small-caps set in the display face */
+  --rdr-tracking-label: 0.08em;
+  --rdr-tracking-display: 0.02em;
+
+  /* ---- Control heights (closed: sm / md / lg) ---- */
+  --rdr-control-height-sm: 28px;
+  --rdr-control-height-md: 34px;
+  --rdr-control-height-lg: 42px;
+
+  /* ---- Inline-control engraved frame (per-size) ----
+     crafting_outline slice stays 30 (same art, same character); the WIDTH
+     shrinks to fit 28/34/42px controls. 30px widths on a 34px box overlap
+     top+bottom edges into a muddy double-stroke — 6/8/10px keeps one
+     crisp rule (~22% of control height at every tier). */
+  --rdr-frame-control-sm: 6px;
+  --rdr-frame-control-md: 8px;
+  --rdr-frame-control-lg: 10px;
+
+  /* ---- Icon glyph scale (closed: 14 / 16 / 18 / 20 / 24) ----
+     Artifact sizes for glyph legibility, not layout spacing — same class
+     of exception as sprite geometry and engraved stroke widths. Button
+     tiers pin to three of them: sm 14, md 16, lg 18. */
+  --rdr-icon-14: 14px;
+  --rdr-icon-16: 16px;
+  --rdr-icon-18: 18px;
+  --rdr-icon-20: 20px;
+  --rdr-icon-24: 24px;
+
+  /* ---- Borders · sharp corners are the language ---- */
+  --rdr-border-hairline: 1px;
+  --rdr-border-thick: 2px;
+  --rdr-border-width: var(--rdr-border-thick);
+  --rdr-border-radius: 0;
+  --rdr-border-radius-exception: 2px;
+
+  /* ---- Transitions (unchanged) ---- */
   --rdr-transition-fast: 0.15s ease-out;
   --rdr-transition-normal: 0.3s ease-out;
-  
-  /* Scrollbar */
+
+  /* ---- Scrollbar (unchanged) ---- */
   --rdr-scrollbar-width: 50px;
   --rdr-scrollbar-thumb: rgba(120, 120, 120, 0.32);
-  
-  /* Textures */
+
+  /* ---- Textures (unchanged) ---- */
   --rdr-texture-bg: url('../assets/textures/bg.png');
   --rdr-texture-bg-red: url('../assets/textures/bg-red.png');
   --rdr-texture-box: url('../assets/textures/box.png');
@@ -58,4 +169,34 @@
   --rdr-border-image: var(--rdr-texture-border) 30 30 30 30 fill / var(--rdr-border-image-width) var(--rdr-border-image-width) var(--rdr-border-image-width) var(--rdr-border-image-width);
   --rdr-border-image-opacity: 0.5;
   --rdr-divider-opacity: 0.6;
+
+  /* ---- Nine-slice frames (measured from art; top-right-bottom-left) ---- */
+  /* bg / bg-red 540x864: torn alpha ramps end at top 14, right 22, bottom 20, left 20 */
+  --rdr-slice-bg: 14 22 20 20;
+  --rdr-frame-bg: 14px 22px 20px 20px;  /* box 604x130: grunge rim ends at top 14, right 28, bottom 16, left 14 */
+  --rdr-slice-box: 14 28 16 14;
+  --rdr-frame-box: 14px 28px 16px 14px;
+  /* box-red 432x100: grunge rim ends at top 14, right 21, bottom 16, left 14 */
+  --rdr-slice-box-red: 14 21 16 14;
+  --rdr-frame-box-red: 14px 21px 16px 14px;
+
+  /* ---- Torn-edge content inset (per side) ----
+     The torn frame paints ragged art up to 22px deep (right edge). Content
+     must start clear of that art plus one breathing step, at EVERY width —
+     so the clearance lives in tokens, not per-component magic numbers.
+     Values track --rdr-frame-bg (14/22/20/20) plus --rdr-space-1 of air. */
+  --rdr-torn-inset-top: calc(14px + var(--rdr-space-1));
+  --rdr-torn-inset-right: calc(22px + var(--rdr-space-1));
+  --rdr-torn-inset-bottom: calc(20px + var(--rdr-space-1));
+  --rdr-torn-inset-left: calc(20px + var(--rdr-space-1));
+
+  /* ---- Modal widths (closed size vocabulary) ---- */
+  --rdr-modal-width-sm: 380px;
+  --rdr-modal-width-md: 560px;
+  --rdr-modal-width-lg: 820px;
+
+  /* ---- Field error hook ----
+     RdrField sets --rdr-field-error: 1 on itself when invalid; controls
+     and field copy consume it for error visuals. Default 0 = valid. */
+  --rdr-field-error: 0;
 }
