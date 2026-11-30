@@ -114,13 +114,13 @@ for reading as a foreign icon set.
   texture's grunge bands streaked horizontally. Red surfaces now use the background-scale art
   (`bg-red.png`, 540×864, pixel-flat interior) with `--rdr-slice-bg`, so only the torn edges scale.
   Also fixed: `tone="red"` + `frame="torn"` swapped the art to `bg-red` but kept the box slices.
-- **Card fills had drifted lighter after the tone/frame split.** Cards used to take their interior
-  from the box texture's `fill` (measured flat `rgb(23,23,23)`); once `tone` stopped injecting a
-  `border-image` the fill became `#262626`, fifteen levels lighter. Added
-  `--rdr-color-surface-box: #171717` (the measured interior) and pointed `tone="default"` at it.
-  `tone="raised"` now sits one step above at `#262626` — previously both tones rendered *identically*
-  because the textured `fill` painted over both backgrounds, so restoring that would have restored a
-  bug.
+- **Cards lost their mottled finish.** `box.png`'s interior is `rgb(23)` with **alpha varying
+  153–255** across 89 levels — the mottle comes from that transparency compositing over the
+  surface tone underneath, not from the RGB. The tone/frame split replaced the artefact with a
+  flat fill, and the first restoration attempt put `rgb(23)` underneath the texture, where the
+  transparency has nothing to reveal and the card goes flat. `tone="default"` now layers the real
+  box texture over `--rdr-color-surface` (#262626), which is what the pre-split code did. Measured
+  reproduction of the original: 22/23/24 at 1/58/38% before, 1/62/35% after.
 - **Tables drew two outlines.** `RdrTable` already paints its own engraved `crafting_outline` frame
   on `::before`; wrapping it in `RdrSurface frame="hairline"` added a second plain ring on top. The
   table recipe prescribed exactly that combination. Tables now go in

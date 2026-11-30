@@ -109,9 +109,21 @@ if (import.meta.env.DEV) {
    paints its own nine-sliced border fights whatever frame is set and
    produces two frames at once (e.g. red grunge bands plus a hairline
    ring). Flat fills stay clean at any surface size. ---- */
-/* Fill only. `frame` owns every border; see the header comment. */
+/* Fill only. `frame` owns every border; see the header comment.
+   The box texture supplies this tone's fill, exactly as cards did before the
+   tone/frame split — its interior carries the mottled finish. It is a
+   background image, not a border-image, so the frame stays in charge of the
+   edge. Never replace it with a synthetic grain tile: the real asset is the
+   reference. */
 .rdr-surface--tone-default {
-  background-color: var(--rdr-color-surface-box);
+  /* The base MUST be the lighter surface tone, not the texture's own colour:
+     box.png's interior is rgb(23) with alpha varying 153-255, so compositing
+     it over rgb(38) is what produces the mottling. Put rgb(23) underneath and
+     the transparency has nothing to reveal — the card goes flat. */
+  background-color: var(--rdr-color-surface);
+  background-image: var(--rdr-texture-box);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .rdr-surface--tone-raised {
