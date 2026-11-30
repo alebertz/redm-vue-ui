@@ -292,7 +292,7 @@ Note: the two action buttons are the **same size tier**. Pairing `lg` with `sm` 
     </RdrRow>
   </template>
 
-  <RdrSurface padding="none" frame="hairline">
+  <RdrSurface padding="none" frame="none">
     <RdrTable
       sortable
       :sort-by="sortBy"
@@ -330,7 +330,10 @@ Rules that keep tables readable:
   digit-for-digit. If you only put it on the cells, the header drifts off its data.
 - Never hand-write sorting logic in the header — pass `sort-by`/`sort-dir` down and sort the
   array yourself in the screen's `<script>`.
-- Put a `RdrTable` inside `RdrSurface padding="none"` so its frame owns the table edges.
+- **`RdrTable` draws its own engraved frame** (the same `crafting_outline` nine-slice as
+  `RdrInput`). So wrap it in `RdrSurface padding="none" frame="none"` — **not** `frame="hairline"`
+  and not the default `engraved`, or you get two outlines: the drawn one and a plain ring on top of
+  it. The drawn one is the one to keep.
 
 ### 3b. Table ↔ empty state
 

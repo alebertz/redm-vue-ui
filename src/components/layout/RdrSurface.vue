@@ -109,12 +109,13 @@ if (import.meta.env.DEV) {
    paints its own nine-sliced border fights whatever frame is set and
    produces two frames at once (e.g. red grunge bands plus a hairline
    ring). Flat fills stay clean at any surface size. ---- */
+/* Fill only. `frame` owns every border; see the header comment. */
 .rdr-surface--tone-default {
-  background-color: var(--rdr-color-surface);
+  background-color: var(--rdr-color-surface-box);
 }
 
 .rdr-surface--tone-raised {
-  background-color: var(--rdr-color-surface-hover);
+  background-color: var(--rdr-color-surface);
 }
 
 .rdr-surface--tone-sunken {
