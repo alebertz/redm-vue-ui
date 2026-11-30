@@ -68,6 +68,7 @@ Ask these in order. The first match wins.
 | Vertical stack of anything | `RdrStack` | margins between children |
 | Horizontal group (button row, label+value, stat strip) | `RdrRow` | `display:flex` inline |
 | A grid of cards / dashboard tiles | `RdrGrid` | CSS grid inline |
+| Key figures at the top of a screen | `RdrStatGroup` | hand-assembling `RdrGrid` + `RdrSurface` per figure |
 | A titled block of content | `RdrSection` | bare `<h2>` + `<RdrDivider>` |
 | Any boxed container / panel / card | `RdrSurface` | `RdrCard` or `RdrPanel` in new code |
 | Vertical navigation / sidebar menu | `RdrMenu` + `RdrMenuItem` | stacked `RdrButton`s |
@@ -377,48 +378,26 @@ surface, not just the body:
 </RdrSurface>
 ```
 
-### 6. Stat strip (dollars, gold, health)
+### 6. Key figures at the top of a screen
+
+Use the stat primitives, not a hand-assembled grid of surfaces. The framed card is the
+component — assembling it yourself is how the same dashboard comes out differently every time.
 
 ```vue
-<RdrRow gap="xl">
-  <RdrStack gap="xs" v-for="stat in stats" :key="stat.label">
-    <RdrText variant="label" tone="muted">{{ stat.label }}</RdrText>
-    <RdrText variant="title" :tone="stat.danger ? 'danger' : 'default'">{{ stat.value }}</RdrText>
-  </RdrStack>
-</RdrRow>
+<RdrStatGroup
+  :items="[
+    { label: 'Wallet balance', value: '$2,847.50', caption: 'Company wallet' },
+    { label: 'Headcount', value: '6', caption: 'Hands on the books' },
+    { label: 'Weekly payroll', value: '$129.00', caption: 'Payday in 3 days' },
+    { label: 'Tax outstanding', value: '$102.20', caption: 'Owed to the state' }
+  ]"
+  :columns="4"
+/>
 ```
 
-### 7. Vertical navigation menu
-
-```vue
-<script setup>
-import { ref } from 'vue'
-const section = ref('Provisions')
-</script>
-
-<RdrMenu label="Store departments">
-  <RdrMenuItem
-    label="Provisions"
-    icon="camp"
-    value="68"
-    :selected="section === 'Provisions'"
-    @select="section = 'Provisions'"
-  />
-  <RdrMenuItem
-    label="Weapons"
-    icon="player_deadeye"
-    value="12"
-    :selected="section === 'Weapons'"
-    @select="section = 'Weapons'"
-  />
-  <RdrMenuItem
-    label="Ledger"
-    icon="settings"
-    icon-variant="chrome"
-    disabled
-  />
-</RdrMenu>
-```
+`columns` defaults to 4 and accepts `1`-`6`; `gap` defaults to `md`. Each figure is its own
+hairline-framed card. Keep the count at four or fewer — a fifth figure means the screen is trying
+to say too much at a glance, and the single most important number is not obvious.
 
 Notes: the parent owns selection (`selected` + `@select`); arrow keys, Home/End and roving
 tabindex are built in. `value` is right-aligned secondary content (count, price, shortcut).
@@ -612,6 +591,17 @@ RdrSurface    padding="none|sm|md|lg|xl" · tone="default|raised|sunken|red"
 
 RdrField      label · hint · error · required · for · size
               slots: default, prefix, suffix
+
+RdrStat       label · value · caption · slots: default (value), caption
+              One figure, rendered as its own hairline-framed card. The frame is
+              part of the component — do not wrap it in another surface.
+              Values stay left-aligned: the eye tracks the label edge down a strip.
+
+RdrStatGroup  items [{label, value, caption?}] · columns="1..6" (default 4) · gap · label
+              Renders a real list (<ul>/<li>) of RdrStat cards. `label` is the
+              accessible name when no visible heading covers the strip.
+              Columns are a fixed count, not auto-fit — a stat strip has a known
+              figure count. For auto-fit use RdrGrid.
 
 RdrText       as="p" · variant="body|label|value|caption|title|display"
               tone="default|muted|accent|danger" · truncate

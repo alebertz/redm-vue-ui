@@ -40,6 +40,7 @@ whole screen          -> RdrAppShell      (slots: header, sidebar, main, footer)
 vertical rhythm       -> RdrStack         (gap, align, inline)
 horizontal group      -> RdrRow           (gap, align, justify, wrap)
 card grid / dashboard -> RdrGrid          (columns 1-6 | auto, min, gap)
+key figures           -> RdrStatGroup      (items [{label,value,caption?}], columns 1-6, gap)
 titled content block  -> RdrSection       (title, description, heading-level, gap; slot: actions)
 any boxed container   -> RdrSurface       (padding, tone, frame, scrollable)
 labelled form control -> RdrField         (label, hint, error, required, for, size)
@@ -73,6 +74,8 @@ Use `RdrSurface` in new code.
 - `RdrButton iconOnly` requires `label` (becomes aria-label); without it the button refuses to
   render icon-only and logs a dev error.
 - One primary idea per screen. A form plus two tables is stacked apps, not a screen.
+- Key figures use `RdrStatGroup`, never a hand-assembled grid of surfaces — the framed card is
+  the component.
 
 ## Full API
 

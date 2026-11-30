@@ -29,6 +29,8 @@ import RdrMenuItem from './components/layout/RdrMenuItem.vue'
 import RdrField from './components/layout/RdrField.vue'
 import RdrText from './components/layout/RdrText.vue'
 import RdrBadge from './components/layout/RdrBadge.vue'
+import RdrStat from './components/layout/RdrStat.vue'
+import RdrStatGroup from './components/layout/RdrStatGroup.vue'
 import RdrAppShell from './components/layout/RdrAppShell.vue'
 
 // Transitions
@@ -69,6 +71,8 @@ export {
   RdrField,
   RdrText,
   RdrBadge,
+  RdrStat,
+  RdrStatGroup,
   RdrAppShell,
   // Transitions
   FadeIn,
@@ -108,6 +112,8 @@ const RedmVueUI = {
     app.component('RdrField', RdrField)
     app.component('RdrText', RdrText)
     app.component('RdrBadge', RdrBadge)
+    app.component('RdrStat', RdrStat)
+    app.component('RdrStatGroup', RdrStatGroup)
     app.component('RdrAppShell', RdrAppShell)
     app.component('FadeIn', FadeIn)
     app.component('ZoomIn', ZoomIn)

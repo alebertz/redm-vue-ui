@@ -80,6 +80,10 @@ for reading as a foreign icon set.
   `aria-label`. Without a label the component refuses to render icon-only and logs a dev error, so
   a nameless icon button is unrenderable by construction.
 - **`.rdr-num` utility** — right-aligns and switches to tabular figures for numeric table columns.
+- **`RdrStat` / `RdrStatGroup`** — key figures as hairline-framed cards. `RdrStat` renders its own
+  surface, so the frame cannot be forgotten; `RdrStatGroup` takes `items`, `columns` (1–6) and `gap`
+  and renders a real list. These exist because the same dashboard, built twice by hand, came out as
+  two different compositions: discrete cards once, bare stacks inside one torn surface the next.
 
 ### Fixed
 
@@ -105,6 +109,11 @@ for reading as a foreign icon set.
   threw `ReferenceError: process is not defined` **at module evaluation** — the whole library failed
   to register, not just the warning. Now uses `import.meta.env.DEV`, which Vite resolves statically
   at build time; both bundles contain zero `process.env` and zero `import.meta` references.
+- **`tone="red"` stretched a button texture across whole surfaces.** It painted `box-red.png`
+  (432×100, button-scale art) with `fill` on surfaces of any size, so on a 1290px-wide banner the
+  texture's grunge bands streaked horizontally. Red surfaces now use the background-scale art
+  (`bg-red.png`, 540×864, pixel-flat interior) with `--rdr-slice-bg`, so only the torn edges scale.
+  Also fixed: `tone="red"` + `frame="torn"` swapped the art to `bg-red` but kept the box slices.
 - **`RdrGrid` could overflow its container.** Hardened grid children with `min-width: 0`; wide
   tables now scroll inside a wrapper rather than forcing the grid wider than its parent. Nothing is
   clipped.
